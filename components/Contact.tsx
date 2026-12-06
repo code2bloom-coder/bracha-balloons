@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Reveal from "./Reveal";
+import Doodle from "./Doodles";
 import { Button, MailIcon, PhoneIcon, Wave } from "./ui";
 import { EVENT_TYPES, SITE, type EventKey } from "@/lib/content";
 import { buildMailto } from "@/lib/contact";
@@ -16,9 +17,11 @@ export default function Contact() {
   const tel = `tel:+${SITE.phoneIntl}`;
 
   return (
-    <section id="contact">
+    <section id="contact" className="relative">
       <Wave color="#FFF0C2" />
-      <div className="-mt-px bg-tint-sun pb-16 pt-6 md:pb-24">
+      <div className="relative -mt-px bg-tint-sun pb-16 pt-6 md:pb-24">
+        <Doodle kind="swirl" color="#FF6B9D" className="absolute end-[6%] top-10 h-12 w-12 max-md:hidden" />
+        <Doodle kind="star" color="#3CC8D6" className="absolute bottom-10 start-[5%] h-10 w-10 -rotate-12 max-md:hidden" />
         <div className="wrap grid items-start gap-12 md:grid-cols-2 md:gap-14">
           <Reveal>
             <h2 className="text-4xl md:text-6xl">
@@ -33,7 +36,7 @@ export default function Contact() {
             <ul className="mt-8 space-y-4">
               <li>
                 <a href={tel} className="group inline-flex items-center gap-3 text-2xl font-bold">
-                  <span className="grid h-12 w-12 place-items-center rounded-full bg-pop shadow-soft transition-transform group-hover:scale-110">
+                  <span className="grid h-12 w-12 place-items-center rounded-full border-2 border-ink bg-pop transition-transform group-hover:scale-110">
                     <PhoneIcon className="h-6 w-6" />
                   </span>
                   <span dir="ltr">{SITE.phoneDisplay}</span>
@@ -42,7 +45,7 @@ export default function Contact() {
               {hasEmail && (
                 <li>
                   <a href={`mailto:${SITE.email}`} className="group inline-flex items-center gap-3 text-lg font-bold">
-                    <span className="grid h-12 w-12 place-items-center rounded-full bg-white shadow-soft transition-transform group-hover:scale-110">
+                    <span className="grid h-12 w-12 place-items-center rounded-full border-2 border-ink bg-white transition-transform group-hover:scale-110">
                       <MailIcon className="h-6 w-6" />
                     </span>
                     <span dir="ltr">{SITE.email}</span>
@@ -66,7 +69,7 @@ export default function Contact() {
 
           <Reveal delay={0.1}>
             {hasEmail ? (
-              <div className="rounded-[2rem] bg-white p-6 shadow-lift sm:p-8">
+              <div className="sketch-card border-[2.5px] border-ink bg-white p-6 sm:p-8">
                 <h3 className="text-2xl md:text-3xl">ספרו לי על החגיגה</h3>
                 <p className="mt-1 text-ink-soft">ההודעה נפתחת באפליקציית המייל שלכם, מוכנה לשליחה.</p>
 
@@ -81,7 +84,7 @@ export default function Contact() {
                           type="button"
                           aria-pressed={on}
                           onClick={() => setEvent(on ? "" : t.key)}
-                          className={`rounded-full px-4 py-2.5 font-bold transition-all duration-200 ${on ? "scale-105 bg-pop shadow-soft" : "bg-tint-pink hover:bg-pop/60"}`}
+                          className={`sketch-chip border-2 border-ink px-4 py-2.5 font-bold transition-all duration-200 ${on ? "bg-pop" : "bg-white hover:bg-tint-pink"}`}
                         >
                           {t.label}
                         </button>
@@ -115,7 +118,7 @@ export default function Contact() {
                 </div>
               </div>
             ) : (
-              <div className="rounded-[2rem] bg-white p-8 text-center shadow-lift sm:p-10">
+              <div className="sketch-card border-[2.5px] border-ink bg-white p-8 text-center sm:p-10">
                 <h3 className="text-2xl md:text-3xl">רוצים הצעת מחיר?</h3>
                 <p className="mx-auto mt-2 max-w-xs text-ink-soft">ספרו לי איזה אירוע, מתי ואיפה, ואחזור אליכם עם רעיונות והצעה.</p>
                 <p dir="ltr" className="mt-6 font-display text-4xl font-extrabold md:text-5xl">

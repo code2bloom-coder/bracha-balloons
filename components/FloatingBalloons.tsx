@@ -95,7 +95,7 @@ function Slot() {
             style={{ animation: `sway ${spec.sway}s ease-in-out infinite alternate` }}
             onPointerDown={pop}
           >
-            <GlossBalloon color={spec.color} className="block h-auto w-full drop-shadow-[0_8px_8px_rgba(43,35,64,0.15)]" />
+            <GlossBalloon color={spec.color} className="block h-auto w-full" />
           </div>
         </div>
       )}

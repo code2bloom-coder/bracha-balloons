@@ -39,8 +39,9 @@ export function Squiggle({ className = "", color = "#FF6B9D" }: { className?: st
 /** מעבר גלי בין סקשנים */
 export function Wave({ color, className = "" }: { color: string; className?: string }) {
   return (
-    <svg viewBox="0 0 1440 80" preserveAspectRatio="none" className={`block h-10 w-full md:h-16 ${className}`} aria-hidden="true" fill={color}>
-      <path d="M0 40C180 80 360 0 540 28s360 52 540 20 270-34 360-8V80H0Z" />
+    <svg viewBox="0 0 1440 80" preserveAspectRatio="none" className={`block h-10 w-full md:h-16 ${className}`} aria-hidden="true">
+      <path d="M0 40C180 80 360 0 540 28s360 52 540 20 270-34 360-8V80H0Z" fill={color} />
+      <path d="M0 40C180 80 360 0 540 28s360 52 540 20 270-34 360-8" fill="none" stroke="#2B2340" strokeWidth="2.5" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
     </svg>
   );
 }
@@ -66,7 +67,7 @@ interface ButtonProps {
 }
 
 export function Button({ href, onClick, children, variant = "primary", icon, className = "", type = "button", external }: ButtonProps) {
-  const cls = `group inline-flex items-center justify-center gap-2.5 rounded-full px-7 py-3.5 text-base font-bold shadow-soft transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lift active:translate-y-0 active:scale-95 ${variants[variant]} ${className}`;
+  const cls = `group sketch-r inline-flex items-center justify-center gap-2.5 border-[2.5px] border-ink px-7 py-3.5 text-base font-bold transition-all duration-200 hover:-translate-y-0.5 hover:-rotate-1 active:translate-y-0 active:scale-95 ${variants[variant]} ${className}`;
   const inner = (
     <>
       <span>{children}</span>

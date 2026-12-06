@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import BalloonScene from "./BalloonScene";
+import Doodle from "./Doodles";
 import Reveal from "./Reveal";
 import { GALLERY, GALLERY_FILTERS, PALETTES, type GalleryFilter, type GalleryItem } from "@/lib/content";
 
@@ -50,7 +51,9 @@ export default function Gallery() {
   }, []);
 
   return (
-    <section id="gallery" className="py-16 md:py-24">
+    <section id="gallery" className="relative py-16 md:py-24">
+      <Doodle kind="star" color="#A98BFF" className="absolute end-[8%] top-16 h-10 w-10 rotate-6 max-md:hidden" />
+      <Doodle kind="heart" color="#FFC93C" className="absolute start-[9%] top-24 h-10 w-10 -rotate-12 max-md:hidden" />
       <div className="wrap">
         <Reveal className="mx-auto mb-10 max-w-2xl text-center">
           <h2 className="text-4xl md:text-6xl">מהאירועים שלי</h2>
@@ -67,8 +70,8 @@ export default function Gallery() {
                   type="button"
                   aria-pressed={on}
                   onClick={() => setFilter(f.key)}
-                  className={`rounded-full px-5 py-2.5 font-bold transition-all duration-200 ${
-                    on ? "scale-105 bg-pop text-ink shadow-soft" : "bg-white text-ink-soft shadow-soft hover:bg-tint-pink hover:text-ink"
+                  className={`sketch-chip border-2 border-ink px-5 py-2.5 font-bold transition-all duration-200 ${
+                    on ? "bg-pop text-ink" : "bg-white text-ink hover:bg-tint-pink"
                   }`}
                 >
                   {f.label}
@@ -91,7 +94,7 @@ export default function Gallery() {
                 type="button"
                 onClick={() => open(i)}
                 aria-label={`הגדלת תמונה: ${item.title}`}
-                className="group relative block w-full overflow-hidden rounded-3xl shadow-soft transition-all duration-300 hover:-translate-y-1 hover:shadow-lift"
+                className="group sketch-card relative block w-full overflow-hidden border-[2.5px] border-ink bg-white transition-all duration-300 hover:-translate-y-1 hover:-rotate-1"
               >
                 <div className={`relative ${ASPECT[i % ASPECT.length]}`}>
                   <div className="absolute inset-0 transition-transform duration-500 group-hover:scale-105">
@@ -161,7 +164,7 @@ function Lightbox({
     return () => window.removeEventListener("keydown", onKey);
   }, [next, prev, onClose]);
 
-  const btn = "grid h-12 w-12 place-items-center rounded-full bg-white text-ink shadow-soft transition hover:scale-110";
+  const btn = "grid h-12 w-12 place-items-center rounded-full border-2 border-ink bg-white text-ink transition hover:scale-110";
 
   return (
     <motion.div
@@ -183,7 +186,7 @@ function Lightbox({
         className="relative w-full max-w-lg"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="relative aspect-[4/5] overflow-hidden rounded-3xl shadow-lift">
+        <div className="relative aspect-[4/5] overflow-hidden sketch-card border-[3px] border-ink">
           <Visual item={item} index={index} large />
         </div>
         <div className="mt-4 flex items-center justify-between gap-3 text-cream">
@@ -209,7 +212,7 @@ function Lightbox({
           type="button"
           onClick={onClose}
           aria-label="סגירה"
-          className="absolute -top-3 end-2 grid h-11 w-11 place-items-center rounded-full bg-pop text-ink shadow-soft transition hover:rotate-90"
+          className="absolute -top-3 end-2 grid h-11 w-11 place-items-center rounded-full border-2 border-ink bg-pop text-ink transition hover:rotate-90"
         >
           <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" aria-hidden="true">
             <path d="M6 6l12 12M18 6L6 18" />

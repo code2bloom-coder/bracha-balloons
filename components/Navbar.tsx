@@ -26,7 +26,7 @@ export default function Navbar() {
   return (
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
-        scrolled || open ? "bg-cream/90 shadow-[0_6px_24px_-12px_rgba(43,35,64,0.3)] backdrop-blur-md" : ""
+        scrolled || open ? "bg-cream/90 border-b-2 border-ink backdrop-blur-md" : ""
       }`}
     >
       <nav aria-label="ניווט ראשי" className="wrap flex h-16 items-center justify-between gap-4">

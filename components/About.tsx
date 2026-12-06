@@ -1,4 +1,5 @@
 import BalloonScene from "./BalloonScene";
+import Doodle from "./Doodles";
 import Reveal from "./Reveal";
 import { Wave } from "./ui";
 import { ABOUT_FACTS, PALETTES } from "@/lib/content";
@@ -12,12 +13,13 @@ export default function About() {
           <Reveal className="relative mx-auto w-full max-w-sm">
             {/* כאן אפשר להחליף בתמונה של ברכה (next/image עם אותה צורה) */}
             <div
-              className="aspect-[4/5] overflow-hidden bg-white shadow-lift"
+              className="aspect-[4/5] overflow-hidden border-[3px] border-ink bg-white"
               style={{ borderRadius: "58% 42% 48% 52% / 46% 52% 48% 54%" }}
             >
               <BalloonScene kind="cluster" palette={PALETTES.birthday} seed={9} fit="contain" className="h-full w-full p-4" />
             </div>
-            <p className="absolute -bottom-3 start-0 -rotate-6 rounded-2xl bg-sun px-4 py-1.5 font-display text-lg font-extrabold shadow-soft">ברכה</p>
+            <p className="absolute -bottom-3 start-0 -rotate-6 sketch-chip border-2 border-ink bg-sun px-4 py-1.5 font-display text-lg font-extrabold">ברכה</p>
+            <Doodle kind="star" color="#FF6B9D" className="absolute -end-4 -top-3 h-10 w-10 rotate-12" />
           </Reveal>
 
           <Reveal delay={0.1}>

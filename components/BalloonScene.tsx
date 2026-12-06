@@ -1,5 +1,5 @@
 import { useId } from "react";
-import { BalloonDefs, BalloonShape } from "./balloonArt";
+import { BalloonDefs, BalloonShape, type BalloonVariant } from "./balloonArt";
 
 export type SceneKind = "arch" | "cluster" | "garland" | "heart" | "column";
 
@@ -10,6 +10,7 @@ interface Props {
   className?: string;
   /** cover: ממלא את המסגרת (חותך). contain: מציג את כל האיור */
   fit?: "cover" | "contain";
+  variant?: BalloonVariant;
 }
 
 interface B {
@@ -122,7 +123,7 @@ function layout(kind: SceneKind, palette: string[], seed: number) {
 }
 
 /** איור בלונים מבריק (מחליף תמונות עד שיהיו תמונות אמיתיות) */
-export default function BalloonScene({ kind, palette, seed = 1, className, fit = "cover" }: Props) {
+export default function BalloonScene({ kind, palette, seed = 1, className, fit = "cover", variant = "line" }: Props) {
   const uid = useId().replace(/:/g, "");
   const { balloons, strings } = layout(kind, palette, seed);
   const colors = Array.from(new Set(palette));
@@ -135,7 +136,7 @@ export default function BalloonScene({ kind, palette, seed = 1, className, fit =
       aria-hidden="true"
       focusable="false"
     >
-      <BalloonDefs colors={colors} p={uid} />
+      <BalloonDefs colors={colors} p={uid} variant={variant} />
 
       {kind === "cluster" &&
         strings.map((d, i) => <path key={i} d={d} fill="none" stroke="#2B2340" strokeOpacity="0.35" strokeWidth="1.6" strokeLinecap="round" />)}
@@ -143,11 +144,13 @@ export default function BalloonScene({ kind, palette, seed = 1, className, fit =
         <path d="M200 450c-20 8-30 20-22 36M200 450c20 8 30 20 22 36" stroke="#FF6B9D" strokeWidth="4" strokeLinecap="round" fill="none" />
       )}
 
+      <g filter={variant === "line" || variant === "watercolor" ? `url(#${uid}f)` : undefined}>
       {balloons.map((b, i) => (
         <g key={i} transform={`translate(${b.x} ${b.y}) rotate(${b.rot}) scale(${r1(b.r / 46)}) translate(-50 -58)`}>
-          <BalloonShape p={uid} i={colors.indexOf(b.c)} c={b.c} />
+          <BalloonShape p={uid} i={colors.indexOf(b.c)} c={b.c} variant={variant} filtered={false} />
         </g>
       ))}
+      </g>
     </svg>
   );
 }

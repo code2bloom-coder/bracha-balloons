@@ -2,6 +2,7 @@
 
 import { motion, useReducedMotion } from "framer-motion";
 import { PoppableBalloon } from "./balloons";
+import Doodle from "./Doodles";
 import { ArrowLeft, Button, PhoneIcon, Squiggle } from "./ui";
 import { COLORS, SITE } from "@/lib/content";
 
@@ -24,6 +25,13 @@ export default function Hero() {
 
   return (
     <section id="top" className="relative pb-10 pt-28 md:pb-16 md:pt-36">
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
+        <Doodle kind="star" color="#FFC93C" className="absolute start-[46%] top-[22%] h-9 w-9 rotate-12 max-md:hidden" />
+        <Doodle kind="heart" color="#FF6B9D" className="absolute end-[4%] top-[34%] h-10 w-10 -rotate-12 max-md:hidden" />
+        <Doodle kind="swirl" color="#3CC8D6" className="absolute bottom-[8%] start-[45%] h-12 w-12 max-md:hidden" />
+        <Doodle kind="dots" color="#A98BFF" className="absolute start-[3%] top-[26%] h-12 w-12" />
+        <Doodle kind="cloud" className="absolute end-[10%] top-[16%] h-14 w-14 max-md:hidden" />
+      </div>
       <div className="wrap grid items-center gap-8 md:grid-cols-2 md:gap-6">
         <div className="text-center md:text-start">
           <motion.h1 {...rise(0.05)} className="text-[2.9rem] sm:text-6xl lg:text-7xl">
