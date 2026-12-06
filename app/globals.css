@@ -89,3 +89,22 @@
     transform: translateX(14px) rotate(5deg);
   }
 }
+
+@keyframes gatePop {
+  0% {
+    transform: scale(0.4);
+    opacity: 0;
+  }
+  60% {
+    transform: scale(1.08);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+.gate-pop {
+  transform-origin: 50px 58px;
+  animation: gatePop 0.5s cubic-bezier(0.3, 1.5, 0.5, 1) both;
+}

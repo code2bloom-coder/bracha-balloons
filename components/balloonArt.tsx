@@ -27,7 +27,7 @@ export const mix = (a: string, b: string, t: number) => {
 
 export const BODY =
   "M50 4C78 4 96 26 96 54C96 82 74 103 56 111L50 113L44 111C26 103 4 82 4 54C4 26 22 4 50 4Z";
-const KNOT = "M44 109Q50 114 56 109Q61 120 50 127Q39 120 44 109Z";
+export const KNOT = "M44 109Q50 114 56 109Q61 120 50 127Q39 120 44 109Z";
 
 /** גרדיאנטים ופילטרים לכל צבע. p = קידומת ייחודית למזהים */
 export function BalloonDefs({ colors, p, variant = "gloss" }: { colors: string[]; p: string; variant?: BalloonVariant }) {

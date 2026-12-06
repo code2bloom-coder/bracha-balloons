@@ -24,6 +24,7 @@ export const EVENT_TYPES: { key: EventKey; label: string; phrase: string }[] = [
 ];
 
 export const NAV = [
+  { href: "#designer", label: "בנו שער" },
   { href: "#gallery", label: "גלריה" },
   { href: "#about", label: "קצת עליי" },
   { href: "#contact", label: "יצירת קשר" },
