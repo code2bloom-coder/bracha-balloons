@@ -1,0 +1,80 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    overflow-x: clip;
+  }
+  body {
+    @apply bg-cream font-sans text-[1.0625rem] leading-relaxed text-ink antialiased;
+    overflow-x: clip;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-display font-extrabold;
+    line-height: 1.18;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  a,
+  button {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+  section[id] {
+    scroll-margin-top: 4.5rem;
+  }
+  ::selection {
+    background: #ffc93c;
+    color: #2b2340;
+  }
+  :focus-visible {
+    outline: 3px solid #5b9cff;
+    outline-offset: 3px;
+    border-radius: 0.5rem;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  .wrap {
+    @apply mx-auto w-full max-w-[1120px] px-5 md:px-8;
+  }
+  .field {
+    @apply w-full rounded-2xl border-2 border-transparent bg-white px-4 py-3 text-base text-ink shadow-soft placeholder:text-ink-soft/60 focus:border-sky focus:outline-none;
+  }
+}
+
+@keyframes rise {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(0, calc(-100vh - 260px), 0);
+  }
+}
+@keyframes sway {
+  from {
+    transform: translateX(-14px) rotate(-5deg);
+  }
+  to {
+    transform: translateX(14px) rotate(5deg);
+  }
+}
