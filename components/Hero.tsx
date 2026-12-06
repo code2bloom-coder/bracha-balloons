@@ -1,7 +1,7 @@
 "use client";
 
 import { motion, useReducedMotion } from "framer-motion";
-import { PoppableBalloon } from "./balloons";
+import { GlossBalloon } from "./balloons";
 import Doodle from "./Doodles";
 import { ArrowLeft, Button, PhoneIcon, Squiggle } from "./ui";
 import { COLORS, SITE } from "@/lib/content";
@@ -67,20 +67,10 @@ export default function Hero() {
           className="relative mx-auto mb-8 aspect-square w-full max-w-md"
         >
           {CLUSTER.map((b) => (
-            <PoppableBalloon
-              key={b.color}
-              color={b.color}
-              tilt={b.tilt}
-              delay={b.delay}
-              style={{ left: b.left, top: b.top, width: b.w, aspectRatio: "100 / 170" }}
-            />
+            <div key={b.color} className="absolute" style={{ left: b.left, top: b.top, width: b.w, aspectRatio: "100 / 170", rotate: `${b.tilt}deg` }}>
+              <GlossBalloon color={b.color} className="h-full w-full" />
+            </div>
           ))}
-          <p className="absolute -bottom-7 start-0 -rotate-6 font-display text-lg font-bold text-berry">
-            נסו ללחוץ על בלון!
-            <svg viewBox="0 0 60 30" className="ms-2 inline h-6 w-12 -scale-x-100 align-middle" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" aria-hidden="true">
-              <path d="M2 24C16 4 36 2 56 14M46 4l11 10-14 3" />
-            </svg>
-          </p>
         </motion.div>
       </div>
     </section>
