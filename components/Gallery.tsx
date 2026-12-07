@@ -3,33 +3,23 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import BalloonScene from "./BalloonScene";
 import Doodle from "./Doodles";
 import Reveal from "./Reveal";
-import { GALLERY, GALLERY_FILTERS, PALETTES, type GalleryFilter, type GalleryItem } from "@/lib/content";
+import { GALLERY, GALLERY_FILTERS, type GalleryFilter, type GalleryItem } from "@/lib/content";
 
 /** בכתובת משנה (GitHub Pages) צריך להוסיף את הנתיב גם לתמונות */
 const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
-const BG = ["bg-tint-pink", "bg-tint-aqua", "bg-tint-sun", "bg-tint-lilac", "bg-tint-sky"];
-/** גבהים שונים, כמו בגלריית תמונות אמיתית */
-const ASPECT = ["aspect-[4/5]", "aspect-square", "aspect-[3/4]", "aspect-[5/4]", "aspect-[4/5]", "aspect-square"];
-
-function Visual({ item, index, large = false }: { item: GalleryItem; index: number; large?: boolean }) {
+function Visual({ item, large = false }: { item: GalleryItem; large?: boolean }) {
   return (
-    <div className={`absolute inset-0 ${BG[index % BG.length]}`}>
-      {item.image ? (
-        <Image
-          src={`${BASE}${item.image}`}
-          alt={item.alt}
-          fill
-          sizes={large ? "90vw" : "(max-width: 768px) 50vw, 33vw"}
-          className="object-cover"
-          loading={large ? "eager" : "lazy"}
-        />
-      ) : (
-        <BalloonScene fit="contain" kind={item.scene} palette={PALETTES[item.palette]} seed={item.seed} className="absolute inset-[4%] h-[92%] w-[92%]" />
-      )}
-    </div>
+    <Image
+      src={`${BASE}/gallery/${item.id}.webp`}
+      alt={item.alt}
+      width={item.width}
+      height={item.height}
+      sizes={large ? "90vw" : "(max-width: 768px) 50vw, 33vw"}
+      className="block h-auto w-full"
+      loading={large ? "eager" : "lazy"}
+    />
   );
 }
 
@@ -96,10 +86,8 @@ export default function Gallery() {
                 aria-label={`הגדלת תמונה: ${item.title}`}
                 className="group sketch-card relative block w-full overflow-hidden border-[2.5px] border-ink bg-white transition-all duration-300 hover:-translate-y-1 hover:-rotate-1"
               >
-                <div className={`relative ${ASPECT[i % ASPECT.length]}`}>
-                  <div className="absolute inset-0 transition-transform duration-500 group-hover:scale-105">
-                    <Visual item={item} index={i} />
-                  </div>
+                <div className="transition-transform duration-500 group-hover:scale-105">
+                  <Visual item={item} />
                 </div>
                 <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink/70 via-ink/15 to-transparent p-3 pt-8 md:p-4 md:pt-12 text-start font-display text-sm font-bold text-cream opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100 max-md:opacity-100 md:text-base">
                   {item.title}
@@ -183,11 +171,13 @@ function Lightbox({
         initial={{ opacity: 0, y: 30, scale: 0.95 }}
         animate={{ opacity: 1, y: 0, scale: 1 }}
         transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-        className="relative w-full max-w-lg"
+        className="relative w-full"
+        // הרוחב נקבע כך שגם תמונה גבוהה תיכנס במלואה למסך
+        style={{ maxWidth: `min(42rem, ${(72 * item.width) / item.height}vh)` }}
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="relative aspect-[4/5] overflow-hidden sketch-card border-[3px] border-ink">
-          <Visual item={item} index={index} large />
+        <div className="overflow-hidden sketch-card border-[3px] border-ink bg-white">
+          <Visual item={item} large />
         </div>
         <div className="mt-4 flex items-center justify-between gap-3 text-cream">
           <button type="button" onClick={prev} aria-label="התמונה הקודמת" className={btn}>

@@ -6,3 +6,6 @@ next-env.d.ts
 AGENTS.md
 .env*
 .vercel
+
+# תמונות מקור (כוללות נתוני צילום), לא עולות לגיט
+attachments/
